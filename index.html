@@ -723,6 +723,8 @@ header{padding:34px 0 16px}
 .skx>summary:hover{border-color:#d3a262;color:#d3a262}
 
 .psum{font-size:16px;line-height:1.55;color:#d8d2b6;margin:14px 0 4px;max-width:58ch}
+
+.sframe img{animation:sfade .6s ease}@keyframes sfade{from{opacity:.25}to{opacity:1}}
 </style>
 <link rel="stylesheet" href="assets/css/identity.css">
 <script src="assets/js/photos.js"></script>
@@ -844,7 +846,7 @@ const UI={
  n1:["Industry","Industria"],n2:["Research","Investigación"],n3:["Simulation","Simulación"],n4:["Leadership","Liderazgo"],n5:["Awards","Reconocimientos"],n6:["Experience","Experiencia"],
  eyebrow:["Mechanical Engineering","Ingeniería Mecánica"],hello:["Hello,","Hola,"],iam:["I am","soy"],
  lead:["Mechanical engineering student connecting experiments, simulation and data to understand and improve mechanical systems.","Estudiante de ingeniería mecánica que conecta experimentos, simulación y datos para entender y mejorar sistemas mecánicos."],
- connect:["Connect with me:","Conecta conmigo:"],based:["Based in Mexico","Desde México"],degree:["B.S. Mechanical Engineering · Expected Dec 2027","Ingeniería Mecánica · Graduación dic 2027"],
+ connect:["Connect with me:","Conecta conmigo:"],based:["Based in Mexico","Desde México"],degree:["B.S. Mechanical Engineering · Expected Jun 2027","Ingeniería Mecánica · Graduación jun 2027"],
  herocap:["Plant visit — Grupo Modelo project","Visita a planta — proyecto Grupo Modelo"],
  trust:["Companies & organizations I've worked with","Empresas y organizaciones con las que he trabajado"],
  h1:["Industry & applied projects","Industria y proyectos aplicados"],p1:["Real problems from real partners: manufacturing, thermal systems, failure analysis and ventilation.","Problemas reales con socios reales: manufactura, sistemas térmicos, análisis de falla y ventilación."],
@@ -1174,7 +1176,7 @@ const PRESS=[["press/un-dia-en-caterpillar.jpg",["“Un día en Caterpillar…�
 const JOBS=[[ 'cat',["Jul 2026 – Present","jul 2026 – actual"],["Manufacturing Engineering Intern — Caterpillar","Practicante de Ingeniería de Manufactura — Caterpillar"],["DMAIC diagnosis of grinding burns; Power Apps / SharePoint / Power BI traceability; standards in ETQ.","Diagnóstico DMAIC de quemaduras de rectificado; trazabilidad con Power Apps / SharePoint / Power BI; estándares en ETQ."]],
  ['tec',["Aug 2026 – Present","ago 2026 – actual"],["Research Assistant — Metamaterials Lab","Asistente de investigación — Lab. de Metamateriales"],["CAD specimens for additive manufacturing and mechanical testing. Supervisor: Dr. Enrique Cuan Urquizo.","Probetas CAD para manufactura aditiva y pruebas mecánicas. Supervisor: Dr. Enrique Cuan Urquizo."]],
  ['stle',["Aug 2025 – May 2026","ago 2025 – may 2026"],["Research Intern — Tribology","Becaria de investigación — Tribología"],["Pin-on-disk and four-ball tests, electrical contact resistance and optical microscopy of worn surfaces; STLE 2026 presentation. Supervisor: Dr. Leonardo Farfán-Cabrera.","Pruebas pin-on-disk y four-ball, resistencia eléctrica de contacto y microscopía óptica de superficies desgastadas; presentación en STLE 2026. Supervisor: Dr. Leonardo Farfán-Cabrera."]],
- ['tec',["Expected Dec 2027","Graduación dic 2027"],["B.S. Mechanical Engineering — Tecnológico de Monterrey · GPA 90.81/100","Ingeniería Mecánica — Tecnológico de Monterrey · Promedio 90.81/100"],["Líderes del Mañana scholarship (10th cohort, 23,000+ applicants) and Roberto Rocca scholarship (Tenaris Tamsa).","Beca Líderes del Mañana (10.ª generación, más de 23,000 aspirantes) y Beca Roberto Rocca (Tenaris Tamsa)."]]];
+ ['tec',["Expected Jun 2027","Graduación jun 2027"],["B.S. Mechanical Engineering — Tecnológico de Monterrey · GPA 90.81/100","Ingeniería Mecánica — Tecnológico de Monterrey · Promedio 90.81/100"],["Líderes del Mañana scholarship (10th cohort, 23,000+ applicants) and Roberto Rocca scholarship (Tenaris Tamsa).","Beca Líderes del Mañana (10.ª generación, más de 23,000 aspirantes) y Beca Roberto Rocca (Tenaris Tamsa)."]]];
 
 const SKILLS=[[["Simulation (CFD)","Simulación (CFD)"],[["ANSYS Fluent",3],["Mesh refinement",3],["Analytical validation",3],["3D modeling",2]]],
  [["CAD & FEA","CAD y FEA"],[["SOLIDWORKS",3],["SOLIDWORKS Simulation",3],["MSC ADAMS",2],["GD&T",2]]],
@@ -1237,7 +1239,7 @@ function renderAbout(){if(!document.getElementById('badgeFront'))return;
    <img class="id2logo" src="${A('logos/tec.png')}" alt="Tecnológico de Monterrey">
    <div class="id2photo"><img src="${A('img/badge-photo.jpg')}" alt="Lizvy Guzmán"></div>
    <h4 class="id2name">Lizvy Hariday<br>Guzmán Tlahuel</h4>
-   <dl class="id2f"><div><dt>ID No</dt><dd>: LHGT-2027</dd></div><div><dt>Email</dt><dd>: lhariday@gmail.com</dd></div><div><dt>${T('Grad.','Egreso')}</dt><dd>: ${T('Dec 2027','Dic 2027')}</dd></div></dl>
+   <dl class="id2f"><div><dt>ID No</dt><dd>: LHGT-2027</dd></div><div><dt>Email</dt><dd>: lhariday@gmail.com</dd></div><div><dt>${T('Grad.','Egreso')}</dt><dd>: ${T('Jun 2027','Jun 2027')}</dd></div></dl>
    <div class="id2bar"></div></div>
    <div class="id2band"><span>${T('MECHANICAL ENGINEERING','INGENIERÍA MECÁNICA')}</span></div><i class="id2sq a"></i><i class="id2sq b"></i>`;
  $('#badgeBack').innerHTML=`<span class="id2slot"></span><div class="id2main">
@@ -1314,19 +1316,21 @@ document.addEventListener('click',e=>{
  if(e.target.id==='dlg'||e.target.id==='dx'){closeDlg();return}
 },true);
 
-const slideIdx={};let slideTimer=null;
+const slideIdx={};const slideTimers={};const AUTOSLIDE=["unidos","ensenanza"];
 function volCard(v,k){const i=slideIdx[v.id]||0,sl=v.slides[i];const g=G('vs'+k);v.slides.forEach(([s,c])=>g.push([A(s),tx(c)]));const tg=G('vt'+k);
  return `<article class="vcard" id="p-${v.id}"><span class="eyeb">${tx(v.tag)}</span><h3>${v.title}</h3><div class="vrole">${tx(v.role)}</div>
  <a class="igb" href="${v.ig[1]}" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>${v.ig[0]}</a>
  <div class="slider"><div class="sframe" data-g="vs${k}" data-i="${i}"><img src="${A(sl[0])}" alt=""></div><p class="scap">${tx(sl[1])}</p>
- <div class="sctl"><button data-slide="${v.id}:-1" aria-label="prev">‹</button><span>${L?'Diapositiva':'Slide'} ${i+1} ${L?'de':'of'} ${v.slides.length}</span><button class="splay" data-splay="${v.id}">${slideTimer&&slideTimer.id===v.id?(L?'Pausa':'Pause'):(L?'Reproducir':'Play')}</button><button data-slide="${v.id}:1" aria-label="next">›</button></div></div>
+ <div class="sctl"><button data-slide="${v.id}:-1" aria-label="prev">‹</button><span>${L?'Diapositiva':'Slide'} ${i+1} ${L?'de':'of'} ${v.slides.length}</span><button class="splay" data-splay="${v.id}">${slideTimers[v.id]?(L?'Pausa':'Pause'):(L?'Reproducir':'Play')}</button><button data-slide="${v.id}:1" aria-label="next">›</button></div></div>
  <p class="vbody">${tx(v.body)}</p>
  ${v.tiles.length?`<div class="vtiles">${v.tiles.map(([s,c])=>`<div class="vtile">${ph(s,tx(c),tg,'','contain')}<small>${tx(c)}</small></div>`).join('')}</div>`:''}
  <details class="case vdet"><summary>${L?'Ver detalles':'View details'}</summary><div class="starlist" style="margin-top:16px">${['S','T','A','R'].map(x=>`<div class="st"><span class="sl">${x}</span><div><h5>${tx(UI[x])}</h5><p>${tx(v.star[x])}</p></div></div>`).join('')}</div></details></article>`}
 function setSlide(id,d){const v=VOLS.find(x=>x.id===id);slideIdx[id]=((slideIdx[id]||0)+d+v.slides.length)%v.slides.length;const k=VOLS.indexOf(v);
  const open=document.querySelector('#p-'+id+' details')?.open;const tmp=document.createElement('div');tmp.innerHTML=volCard(v,k);const el=document.getElementById('p-'+id);el.replaceWith(tmp.firstElementChild);if(open)document.querySelector('#p-'+id+' details').open=true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-slide]');if(b){const [id,d]=b.dataset.slide.split(':');setSlide(id,+d);return}
- const p=e.target.closest('[data-splay]');if(p){const id=p.dataset.splay;if(slideTimer&&slideTimer.id===id){clearInterval(slideTimer.t);slideTimer=null;setSlide(id,0)}else{if(slideTimer)clearInterval(slideTimer.t);slideTimer={id,t:setInterval(()=>setSlide(id,1),3500)};setSlide(id,0)}}});
+ const p=e.target.closest('[data-splay]');if(p){const id=p.dataset.splay;if(slideTimers[id]){clearInterval(slideTimers[id]);delete slideTimers[id]}else{startSlides(id)}setSlide(id,0)}});
+function startSlides(id){if(slideTimers[id])clearInterval(slideTimers[id]);slideTimers[id]=setInterval(()=>{const lb=document.querySelector('.lb.on,#lb.on,#dlg.on');if(!lb)setSlide(id,1)},4000)}
+AUTOSLIDE.forEach(id=>{if(VOLS.find(v=>v.id===id))startSlides(id)});
 
 function openPdf(path,title){if(typeof PDFDATA==='undefined'||!PDFDATA[path])return false;
  let m=document.getElementById('pdfv');if(!m){m=document.createElement('div');m.id='pdfv';m.innerHTML='<div class="pv-bar"><b></b><button aria-label="close">✕</button></div><div class="pv-body"><p class="pv-load">Cargando PDF…</p></div>';document.body.appendChild(m);m.querySelector('button').onclick=()=>{m.classList.remove('on');document.body.style.overflow=''};}
